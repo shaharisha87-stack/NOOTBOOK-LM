@@ -296,3 +296,4 @@ with st.sidebar:
                         st.error(f"Failed to read {up_file.name}: {err}")
 
     elif ingest_mode == "🌐 Website URL":
+                                          pass
