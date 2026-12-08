@@ -1,15 +1,28 @@
-# Note AI — Multi-Source Research Assistant
+# 📓 Note AI — Grounded Research & Studio Assistant
 
-An AI-powered research workspace inspired by Google NotebookLM, built with Streamlit and powered by the Groq API.
+**Note AI** is an open-source, NotebookLM-inspired research workspace built with **Streamlit** and powered by **Groq (`openai/gpt-oss-20b`)**. Upload documents, scrape web articles, pull YouTube transcripts, and generate grounded answers, audio overviews, study guides, briefings, and video storyboards—all strictly anchored to your uploaded sources.
 
-## Features
-- **Multi-Source Ingestion:** Upload PDFs, DOCX, TXT files, Web URLs, YouTube transcripts, or pasted notes.
-- **Chat & Guide:** Ask questions grounded strictly in your uploaded sources.
-- **Studio:** Generate automated study guides, FAQs, and executive summaries.
-- **Sources:** Manage and inspect your active knowledge base.
-- **Video Overview Script & Storyboard:** Turn your research into a structured video script and visual storyboard.
+---
 
-## Deployment
-1. Upload `app.py`, `requirements.txt`, and `README.md` to a GitHub repository.
-2. Deploy via [Streamlit Community Cloud](https://streamlit.io).
-3. Add your `GROQ_API_KEY` inside Streamlit **App Settings > Secrets**.
+## ✨ Key Features
+
+- **Multi-Source Ingestion:**
+  - **Documents:** Upload `.pdf`, `.docx`, and `.txt` files.
+  - **Web Articles:** Extract clean readable text from public URLs.
+  - **YouTube Videos:** Automatically fetch and index video transcripts.
+  - **Pasted Notes:** Add raw text snippets directly to your notebook.
+- **Selective Source Grounding:** Toggle individual sources on or off in the sidebar to control what context the AI uses at any moment.
+- **4 Interactive Workspace Tabs:**
+  1. **💬 Chat & Guide:** Source-grounded Q&A with inline citations (`[Source Title]`), automatic Executive Notebook Guide generation, and one-click starter questions.
+  2. **🎙️ Studio:** Generate deep-dive **Podcast Audio Overview Scripts** (Host A & Host B dialogue), **Study Guides** (key terms, concepts, quiz questions), **Briefing Docs**, and **FAQs**—each with one-click Markdown download.
+  3. **📚 Sources:** Manage your knowledge base, toggle active status, inspect extracted word/character counts, preview raw extracted content, or delete sources.
+  4. **🎬 Video Overview Script & Storyboard:** Turn your sources into a structured explainer video production plan complete with scene-by-scene narration, visual direction, on-screen text overlays, and B-roll cues.
+
+---
+
+## 🚀 Local Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/your-username/note-ai.git](https://github.com/your-username/note-ai.git)
+   cd note-ai
