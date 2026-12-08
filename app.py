@@ -555,7 +555,27 @@ with tab_chat:
                 full_response = ""
                 try:
                     stream = c
+  
+      
+     
+
+
+   
+
+
+
+
+
  
+   
+
+
+
+      
+
+       
+
+            
 
 
 
