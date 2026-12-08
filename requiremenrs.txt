@@ -1,7 +1,7 @@
-streamlit
-groq
-pypdf
-python-docx
-requests
-beautifulsoup4
-youtube-transcript-api
+streamlit>=1.38.0
+groq>=0.13.0
+pypdf>=5.0.0
+python-docx>=1.1.2
+beautifulsoup4>=4.12.3
+requests>=2.32.3
+youtube-transcript-api>=1.2.0
