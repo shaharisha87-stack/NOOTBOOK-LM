@@ -24,14 +24,11 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-    /* Global Typography & Spacing */
     .block-container {
         padding-top: 1.5rem;
         padding-bottom: 2.5rem;
         max-width: 1200px;
     }
-
-    /* Header Banner */
     .note-header {
         background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
         border: 1px solid #334155;
@@ -65,15 +62,6 @@ CUSTOM_CSS = """
         font-weight: 600;
         white-space: nowrap;
     }
-
-    /* Source Cards */
-    .source-card {
-        background-color: #1e293b;
-        border: 1px solid #334155;
-        border-radius: 10px;
-        padding: 0.9rem 1.1rem;
-        margin-bottom: 0.75rem;
-    }
     .source-badge {
         display: inline-block;
         padding: 0.15rem 0.55rem;
@@ -86,17 +74,6 @@ CUSTOM_CSS = """
         background-color: #334155;
         color: #e2e8f0;
     }
-
-    /* Studio & Guide Output Containers */
-    .studio-card {
-        background-color: #0f172a;
-        border: 1px solid #334155;
-        border-radius: 12px;
-        padding: 1.4rem;
-        margin-top: 0.75rem;
-    }
-
-    /* Clean Tab Styling */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
         border-bottom: 1px solid #334155;
@@ -116,17 +93,15 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # Constants & Groq Client Initialization
 # ---------------------------------------------------------------------------
 MODEL_ID = "openai/gpt-oss-20b"
-MAX_CONTEXT_CHARS = 95_000  # Leaves comfortable headroom inside 131K token window
+MAX_CONTEXT_CHARS = 95_000
 
 
 def get_groq_client() -> Groq:
-    """Initialize Groq client strictly using Streamlit secrets."""
     api_key = st.secrets.get("GROQ_API_KEY", "").strip()
     if not api_key:
         st.error(
             "Missing `GROQ_API_KEY` in Streamlit Secrets. "
-            "Please add `GROQ_API_KEY = 'gsk_...'` to `.streamlit/secrets.toml` "
-            "or your Streamlit Community Cloud app settings."
+            "Add `GROQ_API_KEY = 'gsk_...'` in your Streamlit app settings."
         )
         st.stop()
     return Groq(api_key=api_key)
@@ -137,9 +112,9 @@ def get_groq_client() -> Groq:
 # ---------------------------------------------------------------------------
 def init_session_state():
     defaults = {
-        "sources": [],  # List of dicts: {id, title, type, content, words, added_at, active}
-        "chat_history": [],  # List of dicts: {role, content}
-        "notebook_guide": None,  # Dict: {markdown, questions}
+        "sources": [],
+        "chat_history": [],
+        "notebook_guide": None,
         "studio_outputs": {
             "audio_overview": None,
             "study_guide": None,
@@ -554,9 +529,52 @@ with tab_chat:
                 placeholder = st.empty()
                 full_response = ""
                 try:
-                    stream = c
+                    stream = call_groq(api_messages, temperature=0.25, max_tokens=2500, stream=True)
+                    for chunk in stream:
+                        delta = chunk.choices[0].delta.content or ""
+                        full_response += delta
+                        placeholder.markdown(full_response + "▌")
+                    placeholder.markdown(full_response)
+                    st.session_state.chat_history.append(
+                        {"role": "assistant", "content": full_response}
+                    )
+                except Exception as e:
+                    st.error(f"Groq API Error: {e}")
+
+# ===========================================================================
+# TAB 2: STUDIO
+# ===========================================================================
+with tab_studio:
+    st.subheader("🎙️ Note AI Studio")
+    st.caption("Transform yo
+
+
 
     
+   
+   
+
+
+
+         
+
+
+
+ 
+   
+
+  
+      
+      
+                      
+                    
+
+   
+
+        
+                
+      
+      
     
 
      
