@@ -554,28 +554,29 @@ with tab_chat:
                 placeholder = st.empty()
                 full_response = ""
                 try:
-                    stream = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
-            messages=api_messages,
-            stream=True,
-        )
-        for chunk in stream:
-            delta = chunk.choices[0].delta.content
-            if delta:
-                full_response += delta
-                placeholder.markdown(full_response + "▌")
-        placeholder.markdown(full_response)
-    except Exception as e:
-        full_response = f"Error: {e}"
-        placeholder.error(full_response)
+                    stream = c
 
-    st.session_state.chat_history.append(
-        {"role": "assistant", "content": full_response}
-    )
+    
+    
 
+     
+
+
+
+    
+     
         
-      
-      
+    
+  
+
+
+ 
+           
+          
+
+
+           
+        
    
        
       
