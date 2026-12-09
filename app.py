@@ -546,7 +546,7 @@ with tab_chat:
 # ===========================================================================
 with tab_studio:
     st.subheader("🎙️ Note AI Studio")
-    st.caption("Transform yo
+    st.caption("Transform your learning experience with AI.")
 
 
 
